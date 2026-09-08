@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    # The parsers and analyses are pure functions over strings, so the suite is
+    # not macOS-bound. Running it on Linux is a standing check that it stays
+    # that way — including the build tools, which must degrade gracefully rather
+    # than throw when xcodebuild is absent.
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: ["20", "22", "24"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+
+  smoke:
+    # End-to-end check against a real Objective-C codebase, so a regression in
+    # the indexer shows up as a failure rather than as a quietly emptier report.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Clone a real codebase
+        run: git clone --depth 1 https://github.com/AFNetworking/AFNetworking.git /tmp/afnetworking
+      - name: Index it and assert the report is non-trivial
+        run: |
+          node dist/index.js --report /tmp/afnetworking | tee /tmp/report.txt
+          grep -q "Objective-C files" /tmp/report.txt
+          grep -q "RUNTIME-RESOLVED REFERENCES" /tmp/report.txt
