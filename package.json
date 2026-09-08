@@ -1,0 +1,46 @@
+{
+  "name": "objc-atlas",
+  "version": "0.2.0",
+  "description": "MCP server that makes large legacy Objective-C codebases legible to coding agents: class maps, category resolution, import graphs, string-dispatch discovery, and Swift migration ranking.",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "objective-c",
+    "objc",
+    "ios",
+    "legacy-code",
+    "swift-migration",
+    "static-analysis",
+    "xcode"
+  ],
+  "license": "MIT",
+  "author": "Bill Weakley <mc_fonix@mac.com>",
+  "type": "module",
+  "bin": {
+    "objc-atlas": "dist/index.js"
+  },
+  "main": "dist/index.js",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepare": "npm run build",
+    "test": "tsc -p tsconfig.test.json && node --test dist-test/test/*.test.js",
+    "test:watch": "node --test --watch dist-test/test/*.test.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}
