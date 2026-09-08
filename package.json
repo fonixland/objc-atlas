@@ -14,7 +14,7 @@
     "xcode"
   ],
   "license": "MIT",
-  "author": "Bill Weakley <mc_fonix@mac.com>",
+  "author": "Bill Weakley <bill@billweakley.com>",
   "type": "module",
   "bin": {
     "objc-atlas": "dist/index.js"
