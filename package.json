@@ -14,6 +14,14 @@
     "xcode"
   ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fonixland/objc-atlas.git"
+  },
+  "homepage": "https://github.com/fonixland/objc-atlas#readme",
+  "bugs": {
+    "url": "https://github.com/fonixland/objc-atlas/issues"
+  },
   "author": "Bill Weakley <bill@billweakley.com>",
   "type": "module",
   "bin": {

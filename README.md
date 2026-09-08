@@ -52,13 +52,30 @@ than the log, so the migrate-build-fix loop can actually close.
 
 *(Real output. The worked example throughout this README is
 [AFNetworking](https://github.com/AFNetworking/AFNetworking), so every number
-here is reproducible: `npx objc-atlas --report path/to/AFNetworking`.)*
+here is reproducible: `objc-atlas --report path/to/AFNetworking`.)*
+
+## The method behind it
+
+`objc-atlas` is the tool half of a larger approach.
+**[agent-ready-ios](https://github.com/fonixland/agent-ready-ios)** is the other
+half: why coding agents struggle in Objective-C codebases specifically, the four
+steps that fix it, and the skills that implement them.
+
+It explains most of the design decisions below — why dead-code detection is
+scoped to classes, why the build tools return diagnostics instead of logs, why
+the parser is heuristic on purpose. Read that for the reasoning; install this for
+the tool.
 
 ## Install
 
+From source:
+
 ```bash
-npm install -g objc-atlas
+git clone https://github.com/fonixland/objc-atlas.git
+cd objc-atlas && npm install && npm run build && npm link
 ```
+
+Once published to npm, `npm install -g objc-atlas` will do the same.
 
 Then register it with your MCP client. For Claude Code:
 
