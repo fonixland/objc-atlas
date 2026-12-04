@@ -1,0 +1,98 @@
+schema_version: 2
+last_updated: 2026-12-04
+
+taxonomy:
+  model:
+    - codebase-index
+    - dynamic-refs
+  analysis:
+    - import-graph
+    - migration-ranking
+    - dead-code
+  toolchain: xcode
+  delivery: agent-surface
+
+arrows:
+  codebase-index:
+    status: MAPPED
+    parent: null
+    sampled: 2026-12-04
+    audited: null
+    audited_sha: null
+    blocks: [dynamic-refs, import-graph, migration-ranking, dead-code, agent-surface]
+    blockedBy: []
+    detail: codebase-index.md
+    next: "Decide method-merge semantics (duplicate declaration/definition entries); fix lightweight-generics opener (IDX-024)"
+    drift: "Duplicate method entries inflate downstream counts; IDX-024 open"
+
+  dynamic-refs:
+    status: MAPPED
+    parent: null
+    sampled: 2026-12-04
+    audited: null
+    audited_sha: null
+    blocks: [migration-ranking, dead-code, agent-surface]
+    blockedBy: [codebase-index]
+    detail: dynamic-refs.md
+    next: "Decide whether variable-name performSelector/respondsToSelector symbols should feed consumers' selector sets"
+    drift: null
+
+  import-graph:
+    status: MAPPED
+    parent: null
+    sampled: 2026-12-04
+    audited: null
+    audited_sha: null
+    blocks: [migration-ranking, dead-code, agent-surface]
+    blockedBy: [codebase-index]
+    detail: import-graph.md
+    next: "Decide treatment of angle-bracket imports of in-tree headers; add ambiguous-basename test"
+    drift: null
+
+  migration-ranking:
+    status: MAPPED
+    parent: null
+    sampled: 2026-12-04
+    audited: null
+    audited_sha: null
+    blocks: [agent-surface]
+    blockedBy: [codebase-index, dynamic-refs, import-graph]
+    detail: migration-ranking.md
+    next: "Stop double-counting runtime references; exclude own .m from dependents; decide class-extension weighting"
+    drift: "Three verified score inflations (duplicate methods, class extensions, own implementation as dependent)"
+
+  dead-code:
+    status: MAPPED
+    parent: null
+    sampled: 2026-12-04
+    audited: null
+    audited_sha: null
+    blocks: [agent-surface]
+    blockedBy: [codebase-index, dynamic-refs, import-graph]
+    detail: dead-code.md
+    next: "Exclude class extensions from category downgrade; align unresolved-import downgrade with its caveat"
+    drift: null
+
+  xcode:
+    status: MAPPED
+    parent: null
+    sampled: 2026-12-04
+    audited: null
+    audited_sha: null
+    blocks: [agent-surface]
+    blockedBy: []
+    detail: xcode.md
+    next: "Report totals/truncation for capped diagnostics; add tests for the non-macOS unavailable path"
+    drift: "ci.yml claims graceful-degradation coverage that no test provides"
+
+  agent-surface:
+    status: MAPPED
+    parent: null
+    sampled: 2026-12-04
+    audited: null
+    audited_sha: null
+    blocks: []
+    blockedBy: [codebase-index, dynamic-refs, import-graph, migration-ranking, dead-code, xcode]
+    detail: agent-surface.md
+    next: "Add handler-level tests; pick one error-signalling convention; read version from package.json"
+    drift: null
